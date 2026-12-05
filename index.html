@@ -49,43 +49,57 @@
       <div class="modal-switch"><span data-ru="Уже есть аккаунт?" data-en="Already have an account?">Уже есть аккаунт?</span><button class="btn-switch" id="switchToLogin" data-ru="Войти" data-en="Login">Войти</button></div>
     </div>
   </div>
-  <div class="social-dropdown" id="socialDropdown">
-    <div class="social-dropdown-inner">
-      <a href="https://vk.com/flexinforces" target="_blank" class="social-dropdown-item vk">
-        <span class="social-dropdown-icon"><img src="img/VK.png" width="24" height="24" alt="VK"></span>
-        <span class="social-dropdown-label">VK</span>
-      </a>
-      <a href="https://www.instagram.com/rossinsinss?igsh=cjJwMWJlZWRwc3ht" target="_blank" class="social-dropdown-item instagram">
-        <span class="social-dropdown-icon"><img src="img/Instagram.png" width="24" height="24" alt="Instagram"></span>
-        <span class="social-dropdown-label">Instagram</span>
-      </a>
-      <a href="https://soundcloud.com/rossin-824192136" target="_blank" class="social-dropdown-item soundcloud">
-        <span class="social-dropdown-icon"><img src="img/SoundCloud.png" width="24" height="24" alt="SoundCloud"></span>
-        <span class="social-dropdown-label">SoundCloud</span>
-      </a>
+
+  <div class="header-stack" id="headerStack">
+    <header id="siteHeader">
+      <div class="header-inner">
+        <div class="header-left">
+          <div class="logo" id="logoBtn">ROSSIN</div>
+          <div class="theme-toggle-wrap mobile-theme-wrap">
+            <button id="themeToggleMobile" class="theme-toggle-btn" type="button" aria-label="Переключить тему">
+              <span class="theme-toggle-knob"></span>
+            </button>
+          </div>
+        </div>
+        <nav class="nav-links glass-container" aria-label="Основная навигация">
+          <a class="glass-btn active-link active" data-nav="main" data-ru="Главная" data-en="Home">Главная</a>
+          <a class="glass-btn" data-nav="discography" data-ru="Дискография" data-en="Discography">Дискография</a>
+        </nav>
+        <div class="header-right-group">
+          <div class="header-actions glass-container">
+            <button class="glass-btn" id="userMenuBtn" type="button"><span class="btn-text" data-ru="Профиль" data-en="Profile">Профиль</span></button>
+            <button class="glass-btn" id="langBtn" type="button"><span class="btn-text">RU</span></button>
+          </div>
+          <div class="theme-toggle-wrap desktop-theme-wrap">
+            <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Переключить тему">
+              <span class="theme-toggle-knob"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="social-edge-handle" id="socialTrigger" title="Соцсети" aria-label="Открыть меню соцсетей">
+        <span class="social-edge-pill"></span>
+      </div>
+    </header>
+
+    <div class="social-dropdown" id="socialDropdown">
+      <div class="social-dropdown-inner">
+        <a href="https://vk.com/flexinforces" target="_blank" rel="noopener noreferrer" class="social-dropdown-item vk">
+          <span class="social-dropdown-icon"><img src="img/VK.png" width="24" height="24" alt="VK"></span>
+          <span class="social-dropdown-label">VK</span>
+        </a>
+        <a href="https://www.instagram.com/rossinsinss?igsh=cjJwMWJlZWRwc3ht" target="_blank" rel="noopener noreferrer" class="social-dropdown-item instagram">
+          <span class="social-dropdown-icon"><img src="img/Instagram.png" width="24" height="24" alt="Instagram"></span>
+          <span class="social-dropdown-label">Instagram</span>
+        </a>
+        <a href="https://soundcloud.com/rossin-824192136" target="_blank" rel="noopener noreferrer" class="social-dropdown-item soundcloud">
+          <span class="social-dropdown-icon"><img src="img/SoundCloud.png" width="24" height="24" alt="SoundCloud"></span>
+          <span class="social-dropdown-label">SoundCloud</span>
+        </a>
+      </div>
     </div>
   </div>
-  <div class="social-dropdown-trigger" id="socialTrigger"></div>
-  <header>
-    <div class="header-inner">
-      <div class="header-left">
-        <div class="logo" id="logoBtn">ROSSIN</div>
-      </div>
-      <div class="nav-links glass-container">
-        <a class="glass-btn active-link active" data-nav="main" data-ru="Главная" data-en="Home">Главная</a>
-        <a class="glass-btn" data-nav="discography" data-ru="Дискография" data-en="Discography">Дискография</a>
-      </div>
-      <div class="header-actions glass-container">
-        <button class="glass-btn" id="userMenuBtn"><span class="btn-text" data-ru="Профиль" data-en="Profile">Профиль</span></button>
-        <button class="glass-btn" id="langBtn"><span class="btn-text">RU</span></button>
-      </div>
-      <div class="theme-toggle-wrap">
-        <button id="themeToggle">
-          <span class="theme-toggle-knob"></span>
-        </button>
-      </div>
-    </div>
-  </header>
+
   <main>
     <div class="tab-page active" id="page-main">
       <div class="hero-fullscreen" id="hero">
