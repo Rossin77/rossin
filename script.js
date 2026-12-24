@@ -298,7 +298,7 @@ function initPhoneMenu() {
       menu.close();
       return;
     }
-    exit = panel.animate([{ transform: 'translateX(100%)' }],
+    exit = panel.animate([{ transform: 'translateX(-100%)' }],
       { duration: 210, easing: 'ease-in', fill: 'forwards' });
     exit.onfinish = () => { menu.close(); exit.cancel(); };
   }

@@ -1316,11 +1316,10 @@ body.dark-theme .btn:not(.btn-accent):hover {
     backdrop-filter: blur(18px) saturate(135%);
   }
   .header-inner { grid-template-columns: 44px 1fr 44px; padding: 0 var(--gutter); gap: 6px; }
-  .nav-links { justify-self: center; padding: 2px; max-width: 100%; gap: 0; }
+  .header-inner .header-left { grid-area: 1 / 3; }
+  .nav-links { grid-area: 1 / 2; justify-self: center; padding: 2px; max-width: 100%; gap: 0; }
   #headerStack .nav-links { height: 46px; }
   #headerStack .nav-links .glass-btn { padding: 10px clamp(6px, 2.8vw, 18px); font-size: clamp(11px, 3.2vw, 14px); min-height: 44px; }
-  .nav-links .active { background: var(--lens); box-shadow: var(--lens-shadow); }
-  .nav-links.highlighted .active { background: none; box-shadow: none; }
   .header-right-group, .header-left > .logo { display: none; }
   .mobile-theme-wrap, #menuToggle { display: grid; place-items: center; }
   #siteHeader #themeToggleMobile { --track: 44px; --toggle-height: 44px; }
@@ -1336,16 +1335,16 @@ body.dark-theme .btn:not(.btn-accent):hover {
   #phoneMenu::backdrop { background: #23132c52; }
   html:has(#phoneMenu[open]) { overflow: hidden; }
   .drawer-panel {
-    margin-left: auto; width: min(82vw, 328px); height: 100%; overflow-y: auto;
+    margin-right: auto; width: min(82vw, 328px); height: 100%; overflow-y: auto;
     padding: calc(20px + var(--safe-top)) var(--gutter) calc(24px + var(--safe-bottom));
     background: radial-gradient(ellipse at 0 0, var(--gradient-1), transparent 58%),
                 linear-gradient(150deg, var(--surface), var(--gradient-4)), var(--surface);
-    border-radius: 28px 0 0 28px; border-left: 1px solid var(--glass-highlight);
-    box-shadow: -10px 0 48px #29182e24;
+    border-radius: 0 28px 28px 0; border-right: 1px solid var(--glass-highlight);
+    box-shadow: 10px 0 48px #29182e24;
   }
   .drawer-close { display: block; margin-left: auto; font-size: 25px; }
   .drawer-brand { display: flex; align-items: center; gap: 12px; margin: 10px 8px 32px; }
-  .drawer-brand span { font: 38px/1 'Fortnite Battlefest',sans-serif; letter-spacing: 5px; }
+  .drawer-brand .hero-title { font-size: min(12vw, 50px); --tracking: .085em; }
   .drawer-brand .logo { width: 58px; height: 78px; transform: none; }
   .drawer-brand .logo img { transform: none; translate: none; }
   #headerStack .drawer-links .header-actions {
@@ -1363,14 +1362,14 @@ body.dark-theme .btn:not(.btn-accent):hover {
     #phoneMenu[open] .drawer-panel { animation: drawer-in .36s cubic-bezier(.2,.8,.2,1); }
     #phoneMenu[open] .drawer-links { animation: drawer-in .42s .04s backwards; }
   }
-  @keyframes drawer-in { from { transform: translateX(100%); } }
+  @keyframes drawer-in { from { transform: translateX(-100%); } }
   .orb, .apple-glass-layer, .console-gradient-wash { display: none; }
   .animated-bg { animation: none; background-size: cover; }
   .animated-bg::after { background-size: cover; }
-  .section-title, .coming-soon, .scroll-hint { text-align: center; }
-  .section-title { overflow-wrap: anywhere; }
+  .coming-soon, .scroll-hint { text-align: center; }
+  .section-title { text-align: left; overflow-wrap: anywhere; }
   .coming-soon span { padding-left: .14em; }
-  .nav-dots .nav-dot { width: 16px; height: 16px; }
+
 
   .social-edge-handle { height: 40px; }
   .social-edge-pill { background: var(--brand-bg-tone); }
@@ -1391,33 +1390,13 @@ body.dark-theme .btn:not(.btn-accent):hover {
   .modal-close { width: 44px; height: 44px; top: 8px; right: 8px; }
   .btn-switch { min-height: 44px; }
   .nav-dots {
-    flex-direction: row;
-    align-items: center;
-    gap: 27px;
-    padding: 8px 13px;
-    top: auto;
-    bottom: calc(10px + var(--safe-bottom));
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    right: max(6px, env(safe-area-inset-right));
+    padding: 10px 5px;
+    gap: 20px;
+    transform: translateY(-50%) scale(.85);
+    transform-origin: right center;
   }
-  .nav-dots .nav-dot:is(:hover, .active:hover) { height: 16px; width: 16px; border-radius: 50%; }
-  body .nav-dots .nav-dot::after, body .nav-dots .nav-dot:hover::after {
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    width: 8px;
-    height: 8px;
-    filter: none;
-    background: var(--text-secondary);
-    opacity: .48;
-  }
-  body .nav-dots .nav-dot.active::after {
-    width: 14px;
-    border-radius: 8px;
-    background: var(--brand-bg-tone);
-    opacity: 1;
-  }
-  .nav-dots:hover .nav-dot { transform: none; }
+  .nav-dot::before { width: 52px; height: 52px; }
   .console-zone { position: absolute; top: 0; bottom: auto; height: 100dvh; }
   body:has(#page-discography.active) .console-zone { display: none; }
   .console-zone .console-fixed {
@@ -1426,17 +1405,17 @@ body.dark-theme .btn:not(.btn-accent):hover {
     right: 8vw;
     top: 50%;
   }
-  .hero-fullscreen .scroll-hint { bottom: calc(82px + var(--safe-bottom)); font-size: 13px; }
+  .hero-fullscreen .scroll-hint { bottom: calc(36px + var(--safe-bottom)); font-size: 13px; }
   .scroll-hint .scroll-arrow { width: 18px; height: 18px; margin-top: 2px; }
   button, .social-dropdown-item { touch-action: manipulation; }
 }
 @media (max-width: 640px) {
-  .hero-fullscreen .hero-title { font-size: 16.8vw; --tracking: 1.25vw; }
+  .hero-fullscreen .hero-title { font-size: 19vw; --tracking: 1.4vw; }
   .hero-content .hero-divider { width: 24vw; margin-top: 6px; }
-  .console-zone .console-fixed { width: 16vw; right: 3vw; }
+  .console-zone .console-fixed { width: min(13vw, calc(20vw - 42px)); right: 40px; }
 }
 @media (max-width: 850px) and (max-height: 510px) {
-  .hero-fullscreen .hero-title { font-size: min(16vw, 22svh); }
+  .hero-fullscreen .hero-title { font-size: min(18vw, 25svh); }
   .hero-fullscreen .scroll-hint { display: none; }
   .modal-content { padding-block: 20px; }
   .modal-content .account-note { margin: 4px 0 14px; }
