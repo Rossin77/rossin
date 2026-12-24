@@ -104,7 +104,7 @@ function initSocialMenu() {
 
   trigger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
   document.addEventListener('click', event => {
-    if (!header.contains(event.target)) setOpen(false);
+    if (!menu.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.classList.contains('open')) {
@@ -160,10 +160,15 @@ function initSectionDots() {
     window.scrollTo({ top: Math.max(0, top - header.offsetHeight - 12), behavior });
   }
 
-  function nearestDot(y) {
+  document.querySelector('.scroll-hint').addEventListener('click', () => scrollToSection(1));
+
+  function nearestDot(event) {
+    const horizontal = getComputedStyle(bar).flexDirection === 'row';
     const distances = dots.map(dot => {
       const rect = dot.getBoundingClientRect();
-      return Math.abs(y - (rect.top + rect.height / 2));
+      return horizontal
+        ? Math.abs(event.clientX - rect.left - rect.width / 2)
+        : Math.abs(event.clientY - rect.top - rect.height / 2);
     });
     return distances.indexOf(Math.min(...distances));
   }
@@ -172,12 +177,12 @@ function initSectionDots() {
     if (event.button !== 0 || pointerId !== null) return;
     pointerId = event.pointerId;
     bar.setPointerCapture(pointerId);
-    scrollToSection(nearestDot(event.clientY));
+    scrollToSection(nearestDot(event));
   });
 
   bar.addEventListener('pointermove', event => {
     if (event.pointerId !== pointerId) return;
-    const index = nearestDot(event.clientY);
+    const index = nearestDot(event);
     if (index !== activeIndex) scrollToSection(index, 'auto');
   });
 
@@ -194,12 +199,13 @@ function initSectionDots() {
 
   function syncScroll() {
     if (pointerId !== null || bar.classList.contains('hidden')) return;
-    const threshold = header.offsetHeight + 120;
+    const threshold = Math.max(header.offsetHeight + 120, window.innerHeight * .45);
     const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
     markActive(Math.max(index, 0));
   }
 
   window.addEventListener('scroll', syncScroll, { passive: true });
+  window.addEventListener('resize', syncScroll);
   syncScroll();
 }
 
@@ -261,7 +267,8 @@ function initSlidingPill(nav) {
   });
   nav.querySelectorAll('.glass-btn').forEach(button => {
     resize.observe(button);
-    button.addEventListener('pointerenter', () => {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
       hovered = button;
       update();
     });
