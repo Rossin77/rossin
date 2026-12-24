@@ -1425,7 +1425,7 @@ body.dark-theme .btn:not(.btn-accent):hover {
     backdrop-filter: blur(2px) saturate(135%);
     padding: 10px 9px;
     gap: 20px;
-    transform: translateY(-50%) scale(.85);
+    transform: translateY(-50%) scale(.94);
     transform-origin: right center;
   }
   .nav-dot::before { width: 52px; height: 52px; }
