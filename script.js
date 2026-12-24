@@ -160,7 +160,8 @@ function initSectionDots() {
     window.scrollTo({ top: Math.max(0, top - header.offsetHeight - 12), behavior });
   }
 
-  document.querySelector('.scroll-hint').addEventListener('click', () => scrollToSection(1));
+  const hint = document.querySelector('.scroll-hint');
+  hint.addEventListener('click', () => scrollToSection(1));
 
   function nearestDot(event) {
     const horizontal = getComputedStyle(bar).flexDirection === 'row';
@@ -198,6 +199,7 @@ function initSectionDots() {
   });
 
   function syncScroll() {
+    hint.classList.toggle('scrolled', window.scrollY > 24);
     if (pointerId !== null || bar.classList.contains('hidden')) return;
     const threshold = Math.max(header.offsetHeight + 120, window.innerHeight * .45);
     const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
@@ -304,6 +306,7 @@ function initPhoneMenu() {
   }
   function layout() {
     close(true);
+    actions.classList.toggle('glass-container', !narrow.matches);
     (narrow.matches ? panel.querySelector('.drawer-brand') : left).prepend(logo);
     (narrow.matches ? panel.querySelector('.drawer-links') : right).prepend(actions);
   }
