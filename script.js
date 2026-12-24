@@ -174,10 +174,15 @@ function initSectionDots() {
     return distances.indexOf(Math.min(...distances));
   }
 
+  // Touch browsers can keep :hover after the finger is lifted.
+  bar.addEventListener('pointerenter', event => {
+    if (pointerId === null) bar.classList.toggle('mouse-hover', event.pointerType === 'mouse');
+  });
   bar.addEventListener('pointerdown', event => {
     if (event.button !== 0 || pointerId !== null) return;
     pointerId = event.pointerId;
     bar.setPointerCapture(pointerId);
+    bar.classList.toggle('holding', event.pointerType !== 'mouse');
     scrollToSection(nearestDot(event));
   });
 
@@ -187,10 +192,14 @@ function initSectionDots() {
     if (index !== activeIndex) scrollToSection(index, 'auto');
   });
 
-  // Pointer capture ends on release or cancellation.
-  bar.addEventListener('lostpointercapture', event => {
-    if (event.pointerId === pointerId) pointerId = null;
-  });
+  function endPress(event) {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    bar.classList.remove('holding');
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    bar.addEventListener(type, endPress);
+  }
 
   dots.forEach((dot, index) => {
     dot.addEventListener('click', event => {
