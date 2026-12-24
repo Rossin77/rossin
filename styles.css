@@ -8,6 +8,7 @@
 
 /* Цвета и размеры */
 :root {
+  color-scheme: only light;
   --header-h: 84px;
   --bg: #f6f2f4;
   --surface: #fdfafb;
@@ -28,7 +29,10 @@
   --input-color: #1c1720;
 }
 
+:root:has(body.dark-theme) { color-scheme: only dark; }
+
 body.dark-theme {
+  color-scheme: only dark;
   --bg: #130f18;
   --surface: #1c1624;
   --text: #f5ecf2;
@@ -560,9 +564,9 @@ body.dark-theme .nav-dot:hover, body.dark-theme .nav-dot.active:hover {
 
 
 .hero-title {
-  font-family: 'Fortnite Battlefest', 'Oswald', sans-serif;
+  font-family: 'Fortnite Battlefest', Impact, 'Arial Black', 'Oswald', sans-serif;
   font-size: clamp(4rem, 14.6vw, 12.15rem);
-  font-weight: 300;
+  font-weight: 400;
   --tracking: clamp(6px, 1.45vw, 24px);
   letter-spacing: var(--tracking);
   /* Compensate for trailing letter spacing and the display font's low baseline. */
@@ -581,6 +585,17 @@ body.dark-theme .nav-dot:hover, body.dark-theme .nav-dot.active:hover {
   animation: gradientSweep 6s ease-in-out infinite;
   filter: drop-shadow(0 12px 34px rgba(108, 82, 134, 0.28));
   transition: filter .35s ease;
+}
+
+.wordmark-outline .hero-title .text-gradient {
+  display: block;
+  width: calc(2.536em + 5 * var(--tracking));
+  height: 1em;
+  margin-right: var(--tracking);
+  overflow: hidden;
+  background-clip: border-box;
+  -webkit-mask: url("img/rossin-wordmark.svg") left 94% / 100% 73.8% no-repeat;
+  mask: url("img/rossin-wordmark.svg") left 94% / 100% 73.8% no-repeat;
 }
 
 body.dark-theme .hero-title .text-gradient {

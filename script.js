@@ -380,6 +380,22 @@ function initFirebase() {
   window.firebaseAuth = firebase.auth();
 }
 
+async function ensureWordmark() {
+  try {
+    const faces = await document.fonts.load('400 64px "Fortnite Battlefest"', 'ROSSIN');
+    const wordmark = document.querySelector('#hero .text-gradient');
+    const family = getComputedStyle(wordmark).fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    if (faces.length && family.toLowerCase() === 'fortnite battlefest') return;
+  } catch {
+    // Some browsers block downloadable fonts.
+  }
+  if (location.protocol === 'file:' || !CSS.supports('mask-image', 'url("x")')) return;
+  const outline = new Image();
+  outline.onload = () => document.documentElement.classList.add('wordmark-outline');
+  outline.src = 'img/rossin-wordmark.svg';
+}
+
+ensureWordmark();
 initTheme();
 initLanguage();
 initSocialMenu();
