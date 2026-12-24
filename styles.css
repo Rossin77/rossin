@@ -407,6 +407,7 @@ body.dark-theme .nav-dots {
 }
 
 .nav-dot {
+  box-shadow: inset 0 2px 3px var(--glass-highlight), inset 0 -2px 3px var(--bloom);
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -469,13 +470,13 @@ body.dark-theme .nav-dot::after {
 .nav-dot.active {
   background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)),
     linear-gradient(160deg, rgba(255, 255, 255, .55) 0%, rgba(236, 166, 192, .35) 50%, rgba(200, 220, 248, .45) 100%);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+  box-shadow: var(--bevel), 0 0 0 4px rgba(255, 255, 255, 0.12);
 }
 
 body.dark-theme .nav-dot.active {
   background-image: linear-gradient(rgba(216, 131, 158, 0.28), rgba(182, 166, 232, 0.2)),
     linear-gradient(160deg, rgba(236, 166, 192, .82) 0%, rgba(201, 168, 230, .52) 50%, rgba(226, 188, 166, .62) 100%);
-  box-shadow: 0 0 0 4px rgba(216, 131, 158, 0.22);
+  box-shadow: var(--bevel), 0 0 0 4px rgba(216, 131, 158, 0.22);
 }
 
 .nav-dot.active::after {
@@ -596,6 +597,27 @@ body.dark-theme .hero-title .text-gradient {
 }
 
 /* Шапка и социальные сети */
+body {
+  --pearl: #fff9fd;
+  --reflex: #dc8cb5;
+  --bloom: #b276be55;
+  --depth: #67355524;
+}
+body.dark-theme {
+  --pearl: #ffedf999;
+  --reflex: #e69bcb;
+  --bloom: #c777d260;
+  --depth: #160c204d;
+}
+/* Верхний блик, отражение у нижней кромки и рассеянный свет под ней. */
+:is(#headerStack, .modal, .nav-dots) {
+  --polish: radial-gradient(ellipse 75% 55% at 27% -12%, var(--pearl), transparent 86%),
+            radial-gradient(ellipse 48% 32% at 74% 112%, var(--reflex), transparent),
+            linear-gradient(180deg, #fff2, transparent 39%, #39132c08 60%, var(--bloom) 115%);
+  --bevel: inset 0 1px 2px var(--glass-highlight), inset 0 5px 8px #fff1,
+           inset 0 -1px 2px var(--pearl), inset 0 -5px 10px var(--bloom),
+           0 7px 12px -7px var(--reflex), 0 5px 12px var(--depth);
+}
 .header-stack {
   position: fixed;
   top: 0;
@@ -626,12 +648,10 @@ body.dark-theme .hero-title .text-gradient {
   height: var(--control-height);
   border: 1px solid var(--glass-border);
   border-radius: 999px;
-  background: radial-gradient(ellipse at 10% 110%, #e589ad38, transparent 62%),
-              radial-gradient(ellipse at 95% 0%, #ba92dc40, transparent 64%),
-              linear-gradient(165deg, var(--glass-strong), var(--glass));
+  background: var(--polish), linear-gradient(115deg, var(--glass), var(--glass-strong));
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
   backdrop-filter: blur(20px) saturate(155%);
-  box-shadow: inset 0 1px 1px var(--glass-highlight), inset 0 -2px 4px #915c8c20,
-              0 2px 3px #44214110, 0 7px 18px #52264412;
+  box-shadow: var(--bevel);
 }
 
 #headerStack .glass-btn {
@@ -643,8 +663,8 @@ body.dark-theme .hero-title .text-gradient {
   transition: scale .28s cubic-bezier(.2,.8,.25,1.5), box-shadow .22s;
 }
 #headerStack .glass-container::before {
-  background: var(--lens);
-  box-shadow: var(--lens-shadow);
+  background: var(--polish), var(--lens);
+  box-shadow: var(--lens-shadow), inset 0 -2px 5px var(--bloom);
 }
 .glass-container::after {
   content: "";
@@ -734,16 +754,25 @@ header#siteHeader {
 }
 
 .social-dropdown {
+  /* Keep the blur on the fading element so opacity never isolates its backdrop. */
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
   position: absolute;
   top: calc(100% + 13px);
   left: 50%;
   width: max-content;
   max-width: calc(100% - 20px);
   transform-origin: top center;
-  transform: translate(-50%, -12px) scale(.8, .55);
+  transform: translate(-50%, -12px) scale(.96);
   opacity: 0;
   pointer-events: none;
   transition: transform .24s ease, opacity .18s ease;
+}
+
+#headerStack .social-dropdown-inner {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .social-dropdown.open {
@@ -761,7 +790,7 @@ header#siteHeader {
 }
 
 @media (max-width: 500px) {
-  .social-dropdown { width: 360px; }
+  .social-dropdown { width: 360px; border-radius: 28px; }
   #headerStack .social-dropdown-inner {
     height: 72px;
     border-radius: 28px;
@@ -914,17 +943,17 @@ body.twilight #headerStack {
   --lens-shadow: inset 0 1px 2px #fff, inset 0 -2px 4px #a476b338, 0 3px 8px #55326033;
 }
 body.twilight #headerStack .glass-container, body.twilight #menuToggle {
-  background: linear-gradient(115deg, #fce4d1f2, #edcee6f2 48%, #c3afddf2);
-  box-shadow: inset 0 1px 2px #fff8f1, inset 0 -2px 5px #92669a47, 0 5px 16px #42204726;
+  background: var(--polish), linear-gradient(115deg, #fce4d1f2, #edcee6f2 48%, #c3afddf2);
 }
 body.twilight #siteHeader .theme-toggle-btn {
   appearance: none;
   border: 0;
   padding: 0;
   border-radius: calc(var(--toggle-height) / 2);
-  background: linear-gradient(110deg, #ffdfc5, #e0c3e6 45%, #484263);
+  background: var(--polish), linear-gradient(110deg, #ffdfc5, #e0c3e6 45%, #484263);
+  -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: 0 3px 9px #281e4824;
+  box-shadow: var(--bevel);
 }
 body.twilight #siteHeader .theme-toggle-knob {
   top: 6px;
@@ -1210,7 +1239,8 @@ body:has(.modal.active) { overflow: hidden; }
   right: 16px;
   width: 34px;
   height: 34px;
-  background: var(--border);
+  background: var(--polish), var(--glass);
+  box-shadow: var(--bevel);
   border: 1px solid var(--glass-border);
   border-radius: 50%;
   color: var(--text-secondary);
@@ -1218,7 +1248,7 @@ body:has(.modal.active) { overflow: hidden; }
 }
 .close-label { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
 :is(.modal-close, .drawer-close)::after { content: "\00d7"; font: 22px/1 sans-serif; }
-:is(.modal-close, .drawer-close):hover { background: var(--glass-strong); color: var(--text); }
+:is(.modal-close, .drawer-close):hover { color: var(--text); filter: brightness(1.08); }
 .modal-input-wrapper { position: relative; margin-bottom: 12px; }
 .input-icon, .reveal-password {
   position: absolute;
@@ -1268,14 +1298,14 @@ body:has(.modal.active) { overflow: hidden; }
   margin-top: 20px;
   width: 100%;
   min-height: 50px;
-  border-radius: 13px;
+  border-radius: 999px;
   font: 700 16px Montserrat, sans-serif;
-  background: linear-gradient(110deg, #96516f, #705682 55%, #52698b);
+  background: var(--polish), linear-gradient(110deg, #894764, #684f7a 55%, #496084);
   color: white;
-  box-shadow: inset 0 1px 2px #ffffff38, 0 6px 16px #2810241a;
+  box-shadow: var(--bevel);
   transition: transform .2s;
 }
-body.dark-theme .modal .btn-accent { background: var(--brand-bg-tone); color: var(--surface); }
+body.dark-theme .modal .btn-accent { background: var(--polish), var(--brand-bg-tone); color: var(--surface); }
 .modal .btn-accent:hover { filter: brightness(1.05); transform: translateY(-2px); }
 .modal .btn-accent:active { transform: scale(.98); }
 .modal-switch, .modal-message:not(:empty) { text-align: center; margin-top: 15px; font-size: 13px; color: var(--text-secondary); }
@@ -1373,7 +1403,8 @@ body.dark-theme .btn:not(.btn-accent):hover {
   #headerStack .drawer-links .header-actions { display: contents; }
   #headerStack .drawer-links .glass-btn {
     justify-content: space-between; min-height: 54px; padding: 0 18px; font-size: 15px;
-    background: transparent; border: 1px solid var(--glass-border); border-radius: 17px;
+    background: var(--polish); border: 1px solid var(--glass-border); border-radius: 999px;
+    box-shadow: var(--bevel);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
   }
