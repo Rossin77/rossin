@@ -1,343 +1,344 @@
-(function() {
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => document.querySelectorAll(s);
+'use strict';
 
-  const body = document.body;
-  const themeToggleBtns = $$('.theme-toggle-btn');
-  const navLinks = $$('[data-nav]');
-  const tabPages = $$('.tab-page');
-  const loginModal = $('#loginModal');
-  const registerModal = $('#registerModal');
-  const userMenuBtn = $('#userMenuBtn');
-  const closeLoginModal = $('#closeLoginModal');
-  const closeRegisterModal = $('#closeRegisterModal');
-  const loginAction = $('#loginAction');
-  const registerAction = $('#registerAction');
-  const loginEmail = $('#loginEmail');
-  const loginPassword = $('#loginPassword');
-  const registerEmail = $('#registerEmail');
-  const registerPassword = $('#registerPassword');
-  const loginMessage = $('#loginMessage');
-  const registerMessage = $('#registerMessage');
-  const logoBtn = $('#logoBtn');
-  const langBtn = $('#langBtn');
-  const navDots = $$('.nav-dot');
-  const switchToRegister = $('#switchToRegister');
-  const switchToLogin = $('#switchToLogin');
-  const headerStack = $('#headerStack');
-  const socialDropdown = $('#socialDropdown');
-  const socialTrigger = $('#socialTrigger');
+function initTheme() {
+  const key = 'rossin-theme';
+  const toggles = document.querySelectorAll('.theme-toggle-btn');
 
-  let currentUser = null;
-  let currentLang = 'ru';
-  let isDragging = false;
-  let currentSection = 'hero';
-  let isSocialOpen = false;
-  let closeSocialTimeout;
-
-  if (history.scrollRestoration) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
-
-  function setSocialOpen(open) {
-    clearTimeout(closeSocialTimeout);
-    isSocialOpen = open;
-    socialDropdown.classList.toggle('open', open);
-    if (headerStack) headerStack.classList.toggle('social-is-open', open);
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark-theme', dark);
+    toggles.forEach(button => button.setAttribute('aria-pressed', String(dark)));
   }
 
-  function openSocial() {
-    setSocialOpen(true);
+  try {
+    applyTheme(localStorage.getItem(key) === 'dark');
+  } catch {
+    // When storage is blocked, the theme still works for this page.
+    applyTheme(false);
   }
 
-  function closeSocial() {
-    clearTimeout(closeSocialTimeout);
-    closeSocialTimeout = setTimeout(() => {
-      setSocialOpen(false);
-    }, 240);
-  }
-
-  if (headerStack) {
-    headerStack.addEventListener('mouseenter', openSocial);
-    headerStack.addEventListener('mouseleave', closeSocial);
-  }
-
-  if (socialTrigger) {
-    socialTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setSocialOpen(!isSocialOpen);
-    });
-  }
-
-  document.addEventListener('click', (e) => {
-    if (isSocialOpen && headerStack && !headerStack.contains(e.target)) {
-      setSocialOpen(false);
-    }
-  });
-
-  const header = $('#siteHeader');
-  let allBtns = header ? [...header.querySelectorAll('.glass-btn')] : [];
-  const ind = document.createElement('div');
-  ind.className = 'flow-indicator';
-  ind.style.cssText = 'position:fixed;z-index:101;pointer-events:none;border-radius:999px;opacity:0;background:linear-gradient(135deg,rgba(180,170,210,0.45) 0%,rgba(200,190,230,0.32) 20%,rgba(170,200,220,0.4) 40%,rgba(190,180,220,0.35) 60%,rgba(200,190,210,0.4) 80%,rgba(180,170,210,0.45) 100%);background-size:400% 400%;animation:flowGradient 6s ease infinite,flowDirection 8s ease infinite;box-shadow:0 0 22px rgba(180,170,210,0.28),inset 0 1px 1px rgba(255,255,255,0.5),inset 0 -1px 1px rgba(0,0,0,0.06);transition:left .42s cubic-bezier(.25,.85,.25,1.15),top .25s ease,width .42s cubic-bezier(.25,.85,.25,1.15),height .25s ease,opacity .28s ease';
-  document.body.appendChild(ind);
-
-  let lastBtn = null;
-  let isHovering = false;
-  let indicatorReady = false;
-
-  function refreshAllBtns() {
-    const h = $('#siteHeader');
-    allBtns = h ? [...h.querySelectorAll('.glass-btn')].filter(btn => btn.offsetParent !== null) : [];
-    if (!lastBtn || !lastBtn.offsetParent) {
-      lastBtn = h ? h.querySelector('.glass-btn.active') || allBtns[0] || null : null;
-    }
-  }
-
-  function applyIndicatorTo(btn, alpha) {
-    if (!btn) {
-      ind.style.opacity = '0';
+  let dark = document.body.classList.contains('dark-theme');
+  const taps = [];
+  function toggleTheme() {
+    if (document.body.classList.contains('twilight')) {
+      document.body.classList.remove('twilight');
+      applyTheme(dark);
       return;
     }
-    const r = btn.getBoundingClientRect();
-    if (!r.width || !r.height) {
-      ind.style.opacity = '0';
-      return;
+
+    const now = performance.now();
+    while (taps.length && now - taps[0] > 3000) taps.shift();
+    taps.push(now);
+    dark = !dark;
+    applyTheme(dark);
+    if (taps.length === 10) {
+      taps.length = 0;
+      document.body.classList.add('twilight');
+      toggles.forEach(button => button.setAttribute('aria-pressed', 'mixed'));
+    } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const wave = document.createElement('div');
+      wave.className = dark ? 'theme-wave night' : 'theme-wave day';
+      wave.setAttribute('aria-hidden', 'true');
+      wave.addEventListener('animationend', () => wave.remove(), { once: true });
+      wave.addEventListener('animationcancel', () => wave.remove(), { once: true });
+      document.body.append(wave);
     }
-    ind.style.top = r.top + 'px';
-    ind.style.left = r.left + 'px';
-    ind.style.width = r.width + 'px';
-    ind.style.height = r.height + 'px';
-    ind.style.opacity = String(alpha);
-  }
-
-  function showIndicator() {
-    refreshAllBtns();
-    if (!lastBtn) return;
-    applyIndicatorTo(lastBtn, 0.36);
-    indicatorReady = true;
-  }
-
-  function updateIndicatorPosition() {
-    if (!indicatorReady) return;
-    refreshAllBtns();
-    applyIndicatorTo(lastBtn, isHovering ? 0.92 : 0.36);
-  }
-
-  function waitForHeaderAnimation() {
-    if (!headerStack) {
-      setTimeout(showIndicator, 100);
-      return;
+    try {
+      localStorage.setItem(key, dark ? 'dark' : 'light');
+    } catch {
+      // Private browsing may prohibit writes.
     }
-    const ha = headerStack.getAnimations ? headerStack.getAnimations().find(a => a.animationName === 'headerSlideDown') : null;
-    if (!ha || ha.playState === 'finished') {
-      setTimeout(showIndicator, 60);
-      return;
-    }
-    headerStack.addEventListener('animationend', function h() {
-      headerStack.removeEventListener('animationend', h);
-      setTimeout(showIndicator, 60);
-    }, { once: true });
   }
 
-  if (document.readyState === 'complete') waitForHeaderAnimation();
-  else window.addEventListener('load', waitForHeaderAnimation);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(updateIndicatorPosition, 80));
+  toggles.forEach(button => button.addEventListener('click', toggleTheme));
+}
 
-  function handleGlassEnter() {
-    if (!indicatorReady) return;
-    isHovering = true;
-    lastBtn = this;
-    applyIndicatorTo(this, 0.92);
-  }
+function initLanguage() {
+  const button = document.getElementById('langBtn');
+  const root = document.documentElement;
+  const labels = document.querySelectorAll('[data-ru][data-en]');
+  const fields = document.querySelectorAll('[data-ru-placeholder][data-en-placeholder]');
+  const controls = [...document.querySelectorAll('#siteHeader .glass-btn')];
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const transitions = new Map();
 
-  function handleGlassLeave() {
-    if (!indicatorReady) return;
-    isHovering = false;
-    applyIndicatorTo(lastBtn, 0.36);
-  }
-
-  function bindGlassBtns() {
-    refreshAllBtns();
-    allBtns.forEach(btn => {
-      btn.removeEventListener('mouseenter', handleGlassEnter);
-      btn.removeEventListener('mouseleave', handleGlassLeave);
-      btn.addEventListener('mouseenter', handleGlassEnter);
-      btn.addEventListener('mouseleave', handleGlassLeave);
+  button.addEventListener('click', () => {
+    // Measure the current frame before interrupting a previous language change.
+    const widths = controls.map(control => control.offsetWidth);
+    transitions.forEach(animation => animation.cancel());
+    transitions.clear();
+    const language = root.lang === 'ru' ? 'en' : 'ru';
+    root.lang = language;
+    button.querySelector('.btn-text').textContent = language.toUpperCase();
+    labels.forEach(label => {
+      label.textContent = label.dataset[language];
     });
-  }
-
-  setTimeout(bindGlassBtns, 300);
-  window.addEventListener('resize', () => {
-    refreshAllBtns();
-    bindGlassBtns();
-    updateIndicatorPosition();
+    fields.forEach(field => {
+      field.placeholder = field.dataset[language + 'Placeholder'];
+    });
+    if (!motion.matches) return;
+    const targets = controls.map(control => control.offsetWidth);
+    controls.forEach((control, index) => {
+      if (widths[index] === targets[index]) return;
+      const animation = control.animate(
+        [{ width: widths[index] + 'px' }, { width: targets[index] + 'px' }],
+        { duration: 340, easing: 'cubic-bezier(.32, 0, .68, 1)' }
+      );
+      transitions.set(control, animation);
+      animation.onfinish = () => {
+        if (transitions.get(control) === animation) transitions.delete(control);
+      };
+    });
   });
-  window.addEventListener('scroll', updateIndicatorPosition, { passive: true });
+}
 
-  const headerObserver = new MutationObserver(() => {
-    setTimeout(() => {
-      refreshAllBtns();
-      bindGlassBtns();
-      updateIndicatorPosition();
-    }, 60);
+function initSocialMenu() {
+  const header = document.getElementById('headerStack');
+  const trigger = document.getElementById('socialTrigger');
+  const menu = document.getElementById('socialDropdown');
+
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    menu.inert = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+  }
+
+  trigger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target)) setOpen(false);
   });
-  if (header) headerObserver.observe(header, { childList: true, subtree: true, characterData: true });
-
-  function setTheme(dark) {
-    body.classList.toggle('dark-theme', dark);
-    localStorage.setItem('rossinTheme', dark ? 'dark' : 'light');
-  }
-
-  const st = localStorage.getItem('rossinTheme');
-  setTheme(st === 'dark');
-  themeToggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => setTheme(!body.classList.contains('dark-theme')));
-  });
-
-  function setLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('rossinLang', lang);
-    const lt = langBtn.querySelector('.btn-text');
-    if (lt) lt.textContent = lang.toUpperCase();
-    $$('[data-ru]').forEach(el => {
-      const key = `data-${lang}`;
-      if (el.hasAttribute(key)) {
-        if (el.tagName === 'INPUT') {
-          const pk = `${key}-placeholder`;
-          el.placeholder = el.hasAttribute(pk) ? el.getAttribute(pk) : el.getAttribute(key);
-        } else el.textContent = el.getAttribute(key);
-      }
-    });
-    if (loginAction) loginAction.textContent = lang === 'ru' ? 'Войти' : 'Login';
-    if (registerAction) registerAction.textContent = lang === 'ru' ? 'Создать аккаунт' : 'Create account';
-    const lb = $('#logoutAction');
-    if (lb) lb.textContent = lang === 'ru' ? 'Выйти из аккаунта' : 'Log out';
-    updateUI();
-    setTimeout(() => {
-      refreshAllBtns();
-      bindGlassBtns();
-      updateIndicatorPosition();
-    }, 120);
-  }
-
-  setLanguage(localStorage.getItem('rossinLang') === 'en' ? 'en' : 'ru');
-  langBtn.addEventListener('click', () => setLanguage(currentLang === 'ru' ? 'en' : 'ru'));
-
-  let passwordVisible = false;
-  function updatePasswordToggles() {
-    [loginPassword, registerPassword].forEach(inp => { if (inp) inp.type = passwordVisible ? 'text' : 'password'; });
-    document.querySelectorAll('.password-toggle').forEach(t => t.textContent = passwordVisible ? '🙈' : '👁️');
-  }
-
-  function setupPasswordToggles() {
-    ['loginPassword', 'registerPassword'].forEach(id => {
-      const w = $(`#${id}`).parentElement;
-      if (!w) return;
-      const old = w.querySelector('.password-toggle');
-      if (old) old.remove();
-      const t = document.createElement('span');
-      t.className = 'password-toggle';
-      t.style.cssText = 'position:absolute;right:16px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:1.2rem;opacity:0.5;z-index:3;user-select:none;';
-      t.textContent = passwordVisible ? '🙈' : '👁️';
-      t.addEventListener('click', () => { passwordVisible = !passwordVisible; updatePasswordToggles(); });
-      w.appendChild(t);
-    });
-    updatePasswordToggles();
-  }
-  setupPasswordToggles();
-
-  function navigateTo(page) {
-    tabPages.forEach(p => p.classList.remove('active'));
-    const t = $(`#page-${page}`);
-    if (t) { t.classList.add('active'); setLanguage(currentLang); }
-    navLinks.forEach(l => {
-      const isMatch = l.dataset.nav === page;
-      l.classList.toggle('active', isMatch);
-      l.classList.toggle('active-link', isMatch);
-      if (isMatch) lastBtn = l;
-    });
-    $('.nav-dots').classList.toggle('hidden', page !== 'main');
-    if (page === 'main') {
-      currentSection = 'hero';
-      navDots.forEach(d => d.classList.remove('active'));
-      navDots[0].classList.add('active');
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      setOpen(false);
+      trigger.focus();
     }
-    setTimeout(updateIndicatorPosition, 50);
+  });
+}
+
+function initNavigation() {
+  const buttons = document.querySelectorAll('[data-nav]');
+  const pages = document.querySelectorAll('.tab-page');
+  const dots = document.querySelector('.nav-dots');
+
+  function showPage(name) {
+    pages.forEach(page => page.classList.toggle('active', page.id === 'page-' + name));
+    buttons.forEach(button => {
+      const current = button.dataset.nav === name;
+      button.classList.toggle('active', current);
+      button.setAttribute('aria-pressed', String(current));
+    });
+    dots.classList.toggle('hidden', name !== 'main');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function scrollToTarget(dot) {
-    const t = $(`#${dot.dataset.target}`);
-    if (!t || dot.dataset.target === currentSection) return;
-    currentSection = dot.dataset.target;
-    navDots.forEach(d => d.classList.remove('active')); dot.classList.add('active');
-    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => { const top = t.getBoundingClientRect().top; if (top < 80) window.scrollBy({ top: top - 80, behavior: 'smooth' }); }, 50);
+  buttons.forEach(button => {
+    button.addEventListener('click', () => showPage(button.dataset.nav));
+  });
+  const logo = document.getElementById('logoBtn');
+  logo.addEventListener('click', () => showPage('main'));
+}
+
+function initSectionDots() {
+  const header = document.getElementById('headerStack');
+  const bar = document.querySelector('.nav-dots');
+  const dots = [...bar.querySelectorAll('.nav-dot')];
+  const sections = dots.map(dot => document.getElementById(dot.dataset.target));
+  let pointerId = null;
+  let activeIndex = -1;
+
+  function markActive(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+      dot.setAttribute('aria-pressed', String(i === index));
+    });
   }
 
-  navDots.forEach(dot => { dot.addEventListener('click', e => { e.preventDefault(); scrollToTarget(dot); }); dot.addEventListener('mousedown', e => { e.preventDefault(); isDragging = true; scrollToTarget(dot); }); });
-  document.addEventListener('mousemove', e => { if (!isDragging) return; const dot = [...navDots].find(d => { const r = d.getBoundingClientRect(); return e.clientX >= r.left-10 && e.clientX <= r.right+10 && e.clientY >= r.top-10 && e.clientY <= r.bottom+10; }); if (dot) scrollToTarget(dot); });
-  document.addEventListener('mouseup', () => isDragging = false);
-  navDots.forEach(d => d.addEventListener('touchstart', e => { e.preventDefault(); isDragging = true; scrollToTarget(d); }));
-  document.addEventListener('touchmove', e => { if (!isDragging) return; const t = e.touches[0]; const dot = [...navDots].find(d => { const r = d.getBoundingClientRect(); return t.clientX >= r.left-10 && t.clientX <= r.right+10 && t.clientY >= r.top-10 && t.clientY <= r.bottom+10; }); if (dot) scrollToTarget(dot); });
-  document.addEventListener('touchend', () => isDragging = false);
+  function scrollToSection(index, behavior = 'smooth') {
+    markActive(index);
+    const top = sections[index].getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, top - header.offsetHeight - 12), behavior });
+  }
 
+  function nearestDot(y) {
+    const distances = dots.map(dot => {
+      const rect = dot.getBoundingClientRect();
+      return Math.abs(y - (rect.top + rect.height / 2));
+    });
+    return distances.indexOf(Math.min(...distances));
+  }
+
+  bar.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || pointerId !== null) return;
+    pointerId = event.pointerId;
+    bar.setPointerCapture(pointerId);
+    scrollToSection(nearestDot(event.clientY));
+  });
+
+  bar.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointerId) return;
+    const index = nearestDot(event.clientY);
+    if (index !== activeIndex) scrollToSection(index, 'auto');
+  });
+
+  // Pointer capture ends on release or cancellation.
+  bar.addEventListener('lostpointercapture', event => {
+    if (event.pointerId === pointerId) pointerId = null;
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', event => {
+      if (event.detail === 0) scrollToSection(index);
+    });
+  });
+
+  function syncScroll() {
+    if (pointerId !== null || bar.classList.contains('hidden')) return;
+    const threshold = header.offsetHeight + 120;
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+    markActive(Math.max(index, 0));
+  }
+
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  syncScroll();
+}
+
+function initLogoScroll() {
+  const logo = document.getElementById('logoBtn');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastY = window.scrollY;
+  let reset;
   window.addEventListener('scroll', () => {
-    if (isDragging) return;
-    const disc = $('#discography-main');
-    if (!disc) { navDots.forEach(d => d.classList.remove('active')); navDots[0].classList.add('active'); currentSection = 'hero'; return; }
-    navDots.forEach(d => d.classList.remove('active'));
-    if (disc.getBoundingClientRect().top > innerHeight * 0.5) { navDots[0].classList.add('active'); currentSection = 'hero'; }
-    else { navDots[1].classList.add('active'); currentSection = 'discography-main'; }
-  });
+    const delta = window.scrollY - lastY;
+    lastY = window.scrollY;
+    if (!delta || reduced.matches) return;
+    const shift = Math.sign(delta) * Math.min(7, 2 + Math.abs(delta) / 6);
+    logo.style.setProperty('--logo-shift', shift + 'px');
+    clearTimeout(reset);
+    reset = setTimeout(() => logo.style.removeProperty('--logo-shift'), 140);
+  }, { passive: true });
+}
 
-  logoBtn.addEventListener('click', () => location.href = location.origin + location.pathname);
-  navLinks.forEach(l => l.addEventListener('click', e => { e.preventDefault(); navigateTo(l.dataset.nav); }));
-
-  function openLoginModal() {
-    const lb = $('#logoutAction'); if (lb) lb.remove();
-    loginAction.style.display = ''; loginEmail.style.display = ''; loginPassword.style.display = '';
-    document.querySelectorAll('#loginModal .modal-input-wrapper').forEach(w => w.style.display = '');
-    document.querySelectorAll('#loginModal .modal-switch').forEach(s => s.style.display = '');
-    if (currentUser) {
-      loginAction.style.display = 'none'; loginEmail.style.display = 'none'; loginPassword.style.display = 'none';
-      document.querySelectorAll('#loginModal .modal-input-wrapper').forEach(w => w.style.display = 'none');
-      document.querySelectorAll('#loginModal .modal-switch').forEach(s => s.style.display = 'none');
-      const btn = document.createElement('button');
-      btn.id = 'logoutAction'; btn.className = 'btn btn-accent';
-      btn.style.cssText = 'width:100%;background:linear-gradient(135deg,rgba(198,40,40,0.8),rgba(255,82,82,0.6));color:#fff;border:0.5px solid rgba(255,255,255,0.3);padding:12px 28px;border-radius:28px;font-weight:700;font-size:.85rem;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;position:relative;overflow:hidden;';
-      btn.textContent = currentLang === 'ru' ? 'Выйти из аккаунта' : 'Log out';
-      const ripple = document.createElement('span');
-      ripple.style.cssText = 'position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,0.3);transition:all .6s ease;transform:translate(-50%,-50%);pointer-events:none;';
-      btn.appendChild(ripple);
-      btn.addEventListener('mouseenter', () => { btn.style.background = 'linear-gradient(135deg,rgba(220,50,50,0.9),rgba(255,100,100,0.7))'; ripple.style.width = '400px'; ripple.style.height = '400px'; });
-      btn.addEventListener('mouseleave', () => { btn.style.background = 'linear-gradient(135deg,rgba(198,40,40,0.8),rgba(255,82,82,0.6))'; ripple.style.width = '0'; ripple.style.height = '0'; });
-      btn.addEventListener('click', () => { window.firebaseAuth.signOut(); closeAllModals(); });
-      loginModal.querySelector('.modal-buttons').appendChild(btn);
+function initGlassNavigation() {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll('#headerStack .glass-container').forEach(group => {
+    function illuminate(event) {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      const x = event.clientX - group.getBoundingClientRect().left;
+      group.style.setProperty('--light-x', x + 'px');
     }
-    loginModal.classList.add('active'); registerModal.classList.remove('active');
-    setupPasswordToggles(); setLanguage(currentLang);
+    group.addEventListener('pointerenter', illuminate);
+    group.addEventListener('pointermove', illuminate);
+    initSlidingPill(group);
+  });
+}
+
+function initSlidingPill(nav) {
+  let hovered;
+  let previous;
+  let lastX;
+  let lastWidth;
+  function update() {
+    const target = hovered || nav.querySelector(':focus-visible');
+    if (target !== previous) {
+      nav.classList.toggle('sliding', Boolean(previous && target));
+      nav.classList.toggle('toward-end', Boolean(previous && target && target.offsetLeft > previous.offsetLeft));
+      previous = target;
+    }
+    nav.classList.toggle('highlighted', Boolean(target));
+    if (!target) return;
+    lastX = target.offsetLeft;
+    lastWidth = target.offsetWidth;
+    nav.style.setProperty('--pill-x', lastX + 'px');
+    nav.style.setProperty('--pill-width', lastWidth + 'px');
+  }
+  // Width animations already supply an interpolated position on every frame.
+  // Only animate the pill separately when moving between buttons.
+  const resize = new ResizeObserver(() => {
+    if (!previous || (previous.offsetLeft === lastX && previous.offsetWidth === lastWidth)) return;
+    nav.classList.remove('sliding', 'toward-end');
+    update();
+  });
+  nav.querySelectorAll('.glass-btn').forEach(button => {
+    resize.observe(button);
+    button.addEventListener('pointerenter', () => {
+      hovered = button;
+      update();
+    });
+  });
+  nav.addEventListener('pointerleave', () => {
+    hovered = null;
+    update();
+  });
+  nav.addEventListener('focusin', update);
+  nav.addEventListener('focusout', () => requestAnimationFrame(update));
+}
+
+function initAccountDialogs() {
+  const profile = document.getElementById('userMenuBtn');
+  const login = document.getElementById('loginModal');
+  const register = document.getElementById('registerModal');
+
+  function showDialog(dialog) {
+    for (const panel of [login, register]) {
+      panel.querySelector('.reveal-password').setAttribute('aria-pressed', 'false');
+      panel.querySelector('input[autocomplete$="-password"]').type = 'password';
+    }
+    for (const element of document.body.children) {
+      if (!element.matches('.modal, script')) element.inert = Boolean(dialog);
+    }
+    login.classList.toggle('active', dialog === login);
+    register.classList.toggle('active', dialog === register);
+    if (dialog) dialog.querySelector('input').focus();
+    else profile.focus();
   }
 
-  function closeAllModals() { loginModal.classList.remove('active'); registerModal.classList.remove('active'); }
-  function updateUI() {
-    const bt = userMenuBtn.querySelector('.btn-text');
-    if (bt) bt.textContent = currentUser ? currentUser.name : (currentLang === 'ru' ? 'Профиль' : 'Profile');
-    setTimeout(updateIndicatorPosition, 40);
+  profile.addEventListener('click', () => showDialog(login));
+  for (const dialog of [login, register]) {
+    const password = dialog.querySelector('input[autocomplete$="-password"]');
+    const reveal = dialog.querySelector('.reveal-password');
+    reveal.addEventListener('click', () => {
+      const visible = password.type === 'password';
+      password.type = visible ? 'text' : 'password';
+      reveal.setAttribute('aria-pressed', String(visible));
+    });
+    dialog.querySelector('.modal-close').removeAttribute('title');
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) showDialog(null);
+    });
   }
+  document.getElementById('switchToLogin').addEventListener('click', () => showDialog(login));
+  document.getElementById('switchToRegister').addEventListener('click', () => showDialog(register));
+  document.querySelectorAll('.modal-close').forEach(button => {
+    button.addEventListener('click', () => showDialog(null));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.querySelector('.modal.active')) showDialog(null);
+  });
+}
 
-  userMenuBtn.addEventListener('click', openLoginModal);
-  closeLoginModal.addEventListener('click', closeAllModals);
-  closeRegisterModal.addEventListener('click', closeAllModals);
-  window.addEventListener('click', e => { if (e.target === loginModal || e.target === registerModal) closeAllModals(); });
-  switchToRegister.addEventListener('click', () => { loginModal.classList.remove('active'); registerModal.classList.add('active'); registerEmail.value = ''; registerPassword.value = ''; registerMessage.textContent = ''; setupPasswordToggles(); setLanguage(currentLang); });
-  switchToLogin.addEventListener('click', () => { registerModal.classList.remove('active'); loginModal.classList.add('active'); loginEmail.value = ''; loginPassword.value = ''; loginMessage.textContent = ''; setupPasswordToggles(); setLanguage(currentLang); });
+function initFirebase() {
+  if (!window.firebase) return;
 
-  window.firebaseAuth.onAuthStateChanged(user => { currentUser = user ? { name: user.displayName || user.email.split('@')[0], email: user.email } : null; updateUI(); });
+  const firebaseConfig = {
+    apiKey: "AIzaSyDAdQPolnxXqtzQc8k5PjelGNYcdmV7ah8",
+    authDomain: "rossin-3db50.firebaseapp.com",
+    projectId: "rossin-3db50",
+    storageBucket: "rossin-3db50.firebasestorage.app",
+    messagingSenderId: "228441816584",
+    appId: "1:228441816584:web:faa5e64ed48dc1a5f2dbbd",
+    measurementId: "G-N6W4JD0G3Y"
+  };
+  firebase.initializeApp(firebaseConfig);
+  window.firebaseAuth = firebase.auth();
+}
 
-  const authMessages = { 'auth/invalid-credential': ['Неверный email или пароль', 'Wrong email or password'], 'auth/user-not-found': ['Пользователь не найден', 'User not found'], 'auth/wrong-password': ['Неверный пароль', 'Wrong password'], 'auth/invalid-email': ['Неверный email', 'Invalid email'], 'auth/too-many-requests': ['Слишком много попыток. Подождите', 'Too many attempts. Wait'], 'auth/email-already-in-use': ['Email уже используется', 'Email already in use'], 'auth/weak-password': ['Пароль слишком простой', 'Password too weak'] };
-
-  loginAction.addEventListener('click', async () => { const email = loginEmail.value.trim(), password = loginPassword.value.trim(); if (!email || !password) { loginMessage.textContent = currentLang === 'ru' ? 'Заполните все поля' : 'Fill in all fields'; return; } loginAction.disabled = true; loginAction.textContent = '...'; try { await window.firebaseAuth.signInWithEmailAndPassword(email, password); loginMessage.textContent = currentLang === 'ru' ? 'Добро пожаловать!' : 'Welcome!'; setTimeout(closeAllModals, 800); } catch (error) { const msg = authMessages[error.code]; loginMessage.textContent = msg ? msg[currentLang === 'ru' ? 0 : 1] : error.message; } finally { loginAction.disabled = false; setLanguage(currentLang); } });
-  registerAction.addEventListener('click', async () => { const email = registerEmail.value.trim(), password = registerPassword.value.trim(); if (!email || !password) { registerMessage.textContent = currentLang === 'ru' ? 'Заполните все поля' : 'Fill in all fields'; return; } if (password.length < 6) { registerMessage.textContent = currentLang === 'ru' ? 'Минимум 6 символов' : 'Minimum 6 characters'; return; } registerAction.disabled = true; registerAction.textContent = '...'; try { await window.firebaseAuth.createUserWithEmailAndPassword(email, password); registerMessage.textContent = currentLang === 'ru' ? 'Регистрация успешна!' : 'Registration successful!'; setTimeout(closeAllModals, 800); } catch (error) { const msg = authMessages[error.code]; registerMessage.textContent = msg ? msg[currentLang === 'ru' ? 0 : 1] : error.message; } finally { registerAction.disabled = false; setLanguage(currentLang); } });
-
-  updateUI();
-})();
+initTheme();
+initLanguage();
+initSocialMenu();
+initNavigation();
+initGlassNavigation();
+initLogoScroll();
+initSectionDots();
+initAccountDialogs();
+initFirebase();

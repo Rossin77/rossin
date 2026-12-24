@@ -6,47 +6,95 @@
   <title>ROSSIN | Официальный сайт</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
-  <style>
-    @font-face {
-      font-family: 'Fortnite Battlefest';
-      src: url('fortnitebattlefest.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-  </style>
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=shared-pill-2">
 </head>
 <body>
   <div class="animated-bg"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
-  <div class="nav-dots">
-    <div class="nav-dot active" data-target="hero" title="Главная"></div>
-    <div class="nav-dot" data-target="discography-main" title="Дискография"></div>
+
+  <div class="apple-glass-layer" aria-hidden="true">
+    <div class="apple-blob apple-blob--1"></div>
+    <div class="apple-blob apple-blob--2"></div>
+    <div class="apple-blob apple-blob--3"></div>
+    <div class="apple-pill apple-pill--1"></div>
+    <div class="apple-pill apple-pill--2"></div>
   </div>
-  <div class="modal" id="loginModal">
+
+  <div class="console-zone" aria-hidden="true">
+    <div class="console-gradient-wash"></div>
+    <img src="Pixelated Running Figure Silhouette.png" alt="" class="console-fixed">
+  </div>
+
+  <div class="nav-dots" role="group" aria-label="Разделы страницы">
+    <button type="button" class="nav-dot active" data-target="hero" title="Главная"></button>
+    <button type="button" class="nav-dot" data-target="discography-main" title="Дискография"></button>
+  </div>
+
+  <!-- Вход и регистрация -->
+  <div class="modal" aria-modal="true" id="loginModal" role="dialog" aria-labelledby="loginTitle">
     <div class="modal-content">
-      <button class="modal-close" id="closeLoginModal" title="Закрыть"><span class="close-label" data-ru="Закрыть" data-en="Close">Закрыть</span></button>
-      <h3 data-ru="Вход" data-en="Login">Вход</h3>
-      <div class="modal-input-wrapper"><span class="input-icon">✉️</span><input type="email" data-ru-placeholder="Email" data-en-placeholder="Email" placeholder="Email" id="loginEmail"></div>
-      <div class="modal-input-wrapper"><span class="input-icon">🔒</span><input type="password" data-ru-placeholder="Пароль" data-en-placeholder="Password" placeholder="Пароль" id="loginPassword"></div>
-      <div class="modal-buttons"><button class="btn btn-accent" id="loginAction" data-ru="Войти" data-en="Login">Войти</button></div>
-      <p id="loginMessage" style="margin-top:18px;font-weight:600;"></p>
-      <div class="modal-switch"><span data-ru="Нет аккаунта?" data-en="No account?">Нет аккаунта?</span><button class="btn-switch" id="switchToRegister" data-ru="Зарегистрироваться" data-en="Register">Зарегистрироваться</button></div>
+      <button type="button" class="modal-close" id="closeLoginModal" title="Закрыть">
+        <span class="close-label" data-ru="Закрыть" data-en="Close">Закрыть</span>
+      </button>
+      <h3 id="loginTitle" data-ru="Вход" data-en="Login">Вход</h3>
+      <p class="account-note" data-ru="С возвращением в ROSSIN" data-en="Welcome back to ROSSIN">С возвращением в ROSSIN</p>
+      <div class="modal-input-wrapper">
+        <svg class="input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>
+        <input type="email" data-ru-placeholder="Email" data-en-placeholder="Email" placeholder="Email" id="loginEmail" autocomplete="email">
+      </div>
+      <div class="modal-input-wrapper">
+        <button type="button" class="reveal-password" aria-pressed="false">
+          <span class="close-label" data-ru="Показать пароль" data-en="Show password">Показать пароль</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+            <path class="eye-slash" d="M3 3L21 21"/>
+          </svg>
+        </button>
+        <input type="password" data-ru-placeholder="Пароль" data-en-placeholder="Password" placeholder="Пароль" id="loginPassword" autocomplete="current-password">
+      </div>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-accent" id="loginAction" data-ru="Войти" data-en="Login">Войти</button>
+      </div>
+      <p id="loginMessage" class="modal-message" role="status"></p>
+      <div class="modal-switch">
+        <span data-ru="Нет аккаунта?" data-en="No account?">Нет аккаунта?</span>
+        <button type="button" class="btn-switch" id="switchToRegister" data-ru="Зарегистрироваться" data-en="Register">Зарегистрироваться</button>
+      </div>
     </div>
   </div>
-  <div class="modal" id="registerModal">
+
+  <div class="modal" aria-modal="true" id="registerModal" role="dialog" aria-labelledby="registerTitle">
     <div class="modal-content">
-      <button class="modal-close" id="closeRegisterModal" title="Закрыть"><span class="close-label" data-ru="Закрыть" data-en="Close">Закрыть</span></button>
-      <h3 data-ru="Регистрация" data-en="Register">Регистрация</h3>
-      <div class="modal-input-wrapper"><span class="input-icon">✉️</span><input type="email" data-ru-placeholder="Email" data-en-placeholder="Email" placeholder="Email" id="registerEmail"></div>
-      <div class="modal-input-wrapper"><span class="input-icon">🔒</span><input type="password" data-ru-placeholder="Пароль" data-en-placeholder="Password" placeholder="Пароль" id="registerPassword"></div>
-      <div class="modal-buttons"><button class="btn btn-accent" id="registerAction" data-ru="Создать аккаунт" data-en="Create account">Создать аккаунт</button></div>
-      <p id="registerMessage" style="margin-top:18px;font-weight:600;"></p>
-      <div class="modal-switch"><span data-ru="Уже есть аккаунт?" data-en="Already have an account?">Уже есть аккаунт?</span><button class="btn-switch" id="switchToLogin" data-ru="Войти" data-en="Login">Войти</button></div>
+      <button type="button" class="modal-close" id="closeRegisterModal" title="Закрыть">
+        <span class="close-label" data-ru="Закрыть" data-en="Close">Закрыть</span>
+      </button>
+      <h3 id="registerTitle" data-ru="Регистрация" data-en="Register">Регистрация</h3>
+      <p class="account-note" data-ru="Укажи почту и придумай пароль" data-en="Enter your email and choose a password">Укажи почту и придумай пароль</p>
+      <div class="modal-input-wrapper">
+        <svg class="input-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>
+        <input type="email" data-ru-placeholder="Email" data-en-placeholder="Email" placeholder="Email" id="registerEmail" autocomplete="email">
+      </div>
+      <div class="modal-input-wrapper">
+        <button type="button" class="reveal-password" aria-pressed="false">
+          <span class="close-label" data-ru="Показать пароль" data-en="Show password">Показать пароль</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+            <path class="eye-slash" d="M3 3L21 21"/>
+          </svg>
+        </button>
+        <input type="password" data-ru-placeholder="Пароль" data-en-placeholder="Password" placeholder="Пароль" id="registerPassword" autocomplete="new-password">
+      </div>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-accent" id="registerAction" data-ru="Создать аккаунт" data-en="Create account">Создать аккаунт</button>
+      </div>
+      <p id="registerMessage" class="modal-message" role="status"></p>
+      <div class="modal-switch">
+        <span data-ru="Уже есть аккаунт?" data-en="Already have an account?">Уже есть аккаунт?</span>
+        <button type="button" class="btn-switch" id="switchToLogin" data-ru="Войти" data-en="Login">Войти</button>
+      </div>
     </div>
   </div>
 
@@ -54,45 +102,77 @@
     <header id="siteHeader">
       <div class="header-inner">
         <div class="header-left">
-          <div class="logo" id="logoBtn">ROSSIN</div>
+          <button type="button" class="logo" id="logoBtn">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <filter id="whiteChalk" color-interpolation-filters="sRGB">
+                <feColorMatrix values="0 0 0 0 1
+                                       0 0 0 0 1
+                                       0 0 0 0 1
+                                       .22 .72 .1 0 -.04"/>
+              </filter>
+            </svg>
+            <img src="img/rossin-white.png" alt="ROSSIN" style="filter: url(#whiteChalk) drop-shadow(0 1px 2px #31234466)">
+          </button>
           <div class="theme-toggle-wrap mobile-theme-wrap">
             <button id="themeToggleMobile" class="theme-toggle-btn" type="button" aria-label="Переключить тему">
-              <span class="theme-toggle-knob"></span>
+              <span class="theme-toggle-knob" aria-hidden="true">
+                <svg class="sun" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="5"/>
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2Z M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z"/>
+                </svg>
+              </span>
             </button>
           </div>
         </div>
         <nav class="nav-links glass-container" aria-label="Основная навигация">
-          <a class="glass-btn active-link active" data-nav="main" data-ru="Главная" data-en="Home">Главная</a>
-          <a class="glass-btn" data-nav="discography" data-ru="Дискография" data-en="Discography">Дискография</a>
+          <button type="button" class="glass-btn active" data-nav="main" aria-pressed="true">
+              <span class="btn-text" data-ru="Главная" data-en="Home">Главная</span></button>
+          <button type="button" class="glass-btn" data-nav="discography" aria-pressed="false">
+              <span class="btn-text" data-ru="Дискография" data-en="Discography">Дискография</span></button>
         </nav>
         <div class="header-right-group">
           <div class="header-actions glass-container">
-            <button class="glass-btn" id="userMenuBtn" type="button"><span class="btn-text" data-ru="Профиль" data-en="Profile">Профиль</span></button>
-            <button class="glass-btn" id="langBtn" type="button"><span class="btn-text">RU</span></button>
+            <button class="glass-btn" id="userMenuBtn" type="button">
+              <span class="btn-text" data-ru="Профиль" data-en="Profile">Профиль</span>
+            </button>
+            <button class="glass-btn" id="langBtn" type="button">
+              <span class="btn-text">RU</span>
+            </button>
           </div>
           <div class="theme-toggle-wrap desktop-theme-wrap">
             <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Переключить тему">
-              <span class="theme-toggle-knob"></span>
+              <span class="theme-toggle-knob" aria-hidden="true">
+                <svg class="sun" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="5"/>
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2Z M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z"/>
+                </svg>
+              </span>
             </button>
           </div>
         </div>
       </div>
-      <div class="social-edge-handle" id="socialTrigger" title="Соцсети" aria-label="Открыть меню соцсетей">
+      <button type="button" class="social-edge-handle" aria-expanded="false" aria-controls="socialDropdown" id="socialTrigger" title="Соцсети" aria-label="Открыть меню соцсетей">
         <span class="social-edge-pill"></span>
-      </div>
+      </button>
     </header>
 
-    <div class="social-dropdown" id="socialDropdown">
-      <div class="social-dropdown-inner">
-        <a href="https://vk.com/flexinforces" target="_blank" rel="noopener noreferrer" class="social-dropdown-item vk">
+    <div class="social-dropdown" id="socialDropdown" inert>
+      <div class="social-dropdown-inner glass-container">
+        <a href="https://vk.com/flexinforces" target="_blank" rel="noopener noreferrer" class="glass-btn social-dropdown-item vk">
           <span class="social-dropdown-icon"><img src="img/VK.png" width="24" height="24" alt="VK"></span>
           <span class="social-dropdown-label">VK</span>
         </a>
-        <a href="https://www.instagram.com/rossinsinss?igsh=cjJwMWJlZWRwc3ht" target="_blank" rel="noopener noreferrer" class="social-dropdown-item instagram">
+        <a href="https://www.instagram.com/rossinsinss?igsh=cjJwMWJlZWRwc3ht" target="_blank" rel="noopener noreferrer" class="glass-btn social-dropdown-item instagram">
           <span class="social-dropdown-icon"><img src="img/Instagram.png" width="24" height="24" alt="Instagram"></span>
           <span class="social-dropdown-label">Instagram</span>
         </a>
-        <a href="https://soundcloud.com/rossin-824192136" target="_blank" rel="noopener noreferrer" class="social-dropdown-item soundcloud">
+        <a href="https://soundcloud.com/rossin-824192136" target="_blank" rel="noopener noreferrer" class="glass-btn social-dropdown-item soundcloud">
           <span class="social-dropdown-icon"><img src="img/SoundCloud.png" width="24" height="24" alt="SoundCloud"></span>
           <span class="social-dropdown-label">SoundCloud</span>
         </a>
@@ -104,44 +184,39 @@
     <div class="tab-page active" id="page-main">
       <div class="hero-fullscreen" id="hero">
         <div class="hero-content">
-          <div class="hero-glow"></div>
           <h1 class="hero-title"><span class="text-gradient">ROSSIN</span></h1>
           <div class="hero-divider"></div>
         </div>
-        <div class="scroll-hint"><span data-ru="Листайте вниз" data-en="Scroll down">Листайте вниз</span><div class="scroll-arrow"></div></div>
+        <div class="scroll-hint">
+          <span data-ru="Листайте вниз" data-en="Scroll down">Листайте вниз</span>
+          <div class="scroll-arrow"></div>
+        </div>
       </div>
       <div class="container">
         <div class="section" id="discography-main">
           <div class="section-title" data-ru="Дискография" data-en="Discography">Дискография</div>
-          <div class="coming-soon"><span data-ru="СКОРО..." data-en="SOON...">СКОРО...</span></div>
+          <div class="coming-soon">
+            <span data-ru="СКОРО..." data-en="SOON...">СКОРО...</span>
+          </div>
         </div>
       </div>
     </div>
     <div class="tab-page" id="page-discography">
       <div class="container">
         <div class="section-title" data-ru="Дискография" data-en="Discography">Дискография</div>
-        <div class="coming-soon"><span data-ru="СКОРО..." data-en="SOON...">СКОРО...</span></div>
+        <div class="coming-soon">
+          <span data-ru="СКОРО..." data-en="SOON...">СКОРО...</span>
+        </div>
       </div>
     </div>
   </main>
+
   <footer>
     <div class="container">2026 Rossin.<br>Сертифицировано Академией Гиков</div>
   </footer>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyDAdQPolnxXqtzQc8k5PjelGNYcdmV7ah8",
-      authDomain: "rossin-3db50.firebaseapp.com",
-      projectId: "rossin-3db50",
-      storageBucket: "rossin-3db50.firebasestorage.app",
-      messagingSenderId: "228441816584",
-      appId: "1:228441816584:web:faa5e64ed48dc1a5f2dbbd",
-      measurementId: "G-N6W4JD0G3Y"
-    };
-    firebase.initializeApp(firebaseConfig);
-    window.firebaseAuth = firebase.auth();
-  </script>
-  <script src="script.js"></script>
+  <script src="script.js?v=shared-pill-2"></script>
 </body>
 </html>
