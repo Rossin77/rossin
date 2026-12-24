@@ -602,21 +602,37 @@ body {
   --reflex: #dc8cb5;
   --bloom: #b276be55;
   --depth: #67355524;
+  --halo: #b276be36;
 }
-body.dark-theme {
-  --pearl: #ffedf999;
-  --reflex: #e69bcb;
-  --bloom: #c777d260;
-  --depth: #160c204d;
+body.dark-theme:not(.twilight) {
+  --pearl: #e3eaffad;
+  --reflex: #82aaff;
+  --bloom: #9864ff75;
+  --depth: #17103866;
+  --halo: #805aff65;
+}
+body.dark-theme:not(.twilight) :is(#headerStack, .modal, .nav-dots) {
+  --glass-highlight: #e2e8ff70;
+  --glass-border: #b7c1ff52;
+  --prism: radial-gradient(ellipse 52% 42% at 18% 113%, #ac7affad, transparent 96%);
+  --aura: -5px 5px 14px -7px #9a5fff99, 5px 5px 14px -7px #497dffae;
+}
+body.dark-theme:not(.twilight) .nav-dots .nav-dot.active {
+  background-image: var(--polish), linear-gradient(135deg, #916cf099, #628aff8c);
+  box-shadow: var(--bevel), 0 0 0 4px var(--halo);
+}
+body.dark-theme:not(.twilight) .nav-dots.mouse-hover .nav-dot:hover {
+  background-image: var(--polish), linear-gradient(135deg, #a788ffc4, #669fffd1);
 }
 /* Верхний блик, отражение у нижней кромки и рассеянный свет под ней. */
 :is(#headerStack, .modal, .nav-dots) {
-  --polish: radial-gradient(ellipse 75% 55% at 27% -12%, var(--pearl), transparent 86%),
+  --polish: var(--prism, linear-gradient(transparent, transparent)),
+            radial-gradient(ellipse 75% 55% at 27% -12%, var(--pearl), transparent 86%),
             radial-gradient(ellipse 48% 32% at 74% 112%, var(--reflex), transparent),
             linear-gradient(180deg, #fff2, transparent 39%, #39132c08 60%, var(--bloom) 115%);
   --bevel: inset 0 1px 2px var(--glass-highlight), inset 0 5px 8px #fff1,
            inset 0 -1px 2px var(--pearl), inset 0 -5px 10px var(--bloom),
-           0 7px 12px -7px var(--reflex), 0 5px 12px var(--depth);
+           var(--aura, 0 7px 12px -7px var(--reflex)), 0 5px 12px var(--depth);
 }
 .header-stack {
   position: fixed;
@@ -636,12 +652,12 @@ body.dark-theme {
   --shine: #fff9;
   --icon: #84476b;
 }
-.dark-theme #headerStack {
-  --lens: radial-gradient(ellipse 65% 48% at 42% 0%, #ffe7f335, transparent),
-          linear-gradient(115deg, #ffc2da2e, #f8d3f51a 52%, #d2afff30);
-  --lens-shadow: inset 0 1px 1px #fff3, inset 0 -2px 5px #edb5ef10, 0 2px 6px #16091c21;
-  --shine: #ffd9f233;
-  --icon: #f7c3d9;
+.dark-theme:not(.twilight) #headerStack {
+  --lens: radial-gradient(ellipse 65% 48% at 42% 0%, #e0eaff42, transparent),
+          linear-gradient(115deg, #9163f044, #aca5ff1c 52%, #639bff47);
+  --lens-shadow: inset 0 1px 1px #e6ecff78, inset 0 -2px 5px #859aff42, 0 2px 7px #23105040;
+  --shine: #edf5ffaa;
+  --icon: #c9d4ff;
 }
 
 #headerStack .glass-container, #siteHeader .theme-toggle-btn, #menuToggle {
@@ -672,12 +688,14 @@ body.dark-theme {
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: radial-gradient(72px 22px at var(--light-x, 50%) 0, var(--shine), transparent);
+  background: radial-gradient(54px 2px at var(--light-x, 50%) 0, var(--shine), transparent),
+              radial-gradient(76px 18px at var(--light-x, 50%) 0, var(--shine), transparent),
+              radial-gradient(62px 9px at calc(100% - var(--light-x, 50%)) 100%, var(--reflex), transparent);
   opacity: 0;
   transition: opacity .25s;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .glass-container:hover::after { opacity: 1; }
+  .glass-container:hover::after { opacity: .8; }
   .glass-btn > span {
     transition: transform .32s cubic-bezier(.2,.8,.25,1.4);
   }
@@ -830,8 +848,8 @@ header#siteHeader {
   font: 600 14px Montserrat, sans-serif;
 }
 .dark-theme .theme-toggle-btn {
-  --glow: #2861ff;
-  --edge: #5de5ff;
+  --glow: #416dff;
+  --edge: #9266ff;
 }
 .theme-toggle-btn::before, .theme-toggle-btn::after {
   position: absolute;
@@ -1369,7 +1387,7 @@ body.dark-theme .btn:not(.btn-accent):hover {
   }
   @media (hover: none) {
     #headerStack :is(.nav-links, .social-dropdown-inner) .glass-btn:active {
-      background: var(--lens); box-shadow: var(--lens-shadow);
+      background: var(--polish), var(--lens); box-shadow: var(--lens-shadow);
     }
   }
   .header-right-group, .header-left > .logo { display: none; }
@@ -1448,7 +1466,7 @@ body.dark-theme .btn:not(.btn-accent):hover {
   }
   .modal { padding: var(--safe-top) var(--gutter) var(--safe-bottom); }
   .modal-close, .drawer-close { width: 44px; height: 44px; top: 8px; right: 8px; }
-  .drawer-close { position: static; grid-area: 1 / 2; }
+  .drawer-close { position: relative; inset: auto; grid-area: 1 / 2; }
   .btn-switch { min-height: 44px; }
   .nav-dots {
     right: var(--rail-right);
@@ -1483,4 +1501,34 @@ body.dark-theme .btn:not(.btn-accent):hover {
   .modal-content { padding-block: 20px; }
   .modal-content .account-note { margin: 4px 0 14px; }
   .drawer-panel { row-gap: 12px; }
+}
+
+#menuToggle, .modal .btn-accent { position: relative; }
+.press-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--origin), var(--pearl), transparent 52%), var(--halo);
+  box-shadow: inset 0 0 6px var(--reflex);
+}
+
+/* Свет на стекле усиливается при наведении и уходит внутрь при нажатии. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(#headerStack .glass-container, #headerStack .drawer-links .glass-btn,
+      #siteHeader .theme-toggle-btn, #menuToggle, .modal .btn-accent, .modal-close, .drawer-close) {
+    transition: box-shadow .32s ease, scale .26s cubic-bezier(.2,.8,.25,1.4), transform .2s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(#headerStack .glass-container, #headerStack .drawer-links .glass-btn,
+        #siteHeader .theme-toggle-btn, #menuToggle, .modal .btn-accent, .modal-close, .drawer-close):hover {
+      box-shadow: var(--bevel), 0 4px 18px var(--halo), inset 0 -2px 6px var(--bloom);
+    }
+  }
+  :is(#headerStack .glass-container, #headerStack .drawer-links .glass-btn,
+      #siteHeader .theme-toggle-btn, #menuToggle, .modal .btn-accent, .modal-close, .drawer-close):active {
+    box-shadow: inset 0 3px 8px var(--depth), inset 0 -2px 5px var(--reflex), 0 1px 6px var(--halo);
+    scale: .975;
+    transition-duration: .09s;
+  }
 }

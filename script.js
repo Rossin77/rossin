@@ -236,6 +236,34 @@ function initLogoScroll() {
   }, { passive: true });
 }
 
+function initGlassPress() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function flash(event) {
+    if (reduced.matches) return;
+    const keyboard = event.type === 'click';
+    if (keyboard ? event.detail !== 0 : event.button !== 0 || !event.isPrimary) return;
+    const button = event.target.closest('.glass-btn, .theme-toggle-btn, #menuToggle, .modal-close, .drawer-close, .btn-accent, .nav-dot');
+    if (!button || button.matches(':disabled')) return;
+    const rect = button.getBoundingClientRect();
+    const percent = value => Math.max(0, Math.min(100, 100 * value)) + '%';
+    const x = keyboard ? '50%' : percent((event.clientX - rect.left) / rect.width);
+    const y = keyboard ? '50%' : percent((event.clientY - rect.top) / rect.height);
+    button.querySelector('.press-glint')?.remove();
+    const glint = document.createElement('i');
+    glint.className = 'press-glint';
+    glint.setAttribute('aria-hidden', 'true');
+    glint.style.setProperty('--origin', x + ' ' + y);
+    button.append(glint);
+    const effect = glint.animate([
+      { clipPath: 'circle(0% at ' + x + ' ' + y + ')', opacity: .95 },
+      { clipPath: 'circle(145% at ' + x + ' ' + y + ')', opacity: 0 }
+    ], { duration: 480, easing: 'cubic-bezier(.15,.65,.3,1)' });
+    effect.onfinish = effect.oncancel = () => glint.remove();
+  }
+  document.addEventListener('pointerdown', flash, true);
+  document.addEventListener('click', flash, true);
+}
+
 function initGlassNavigation() {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   document.querySelectorAll('#headerStack .glass-container').forEach(group => {
@@ -413,6 +441,7 @@ initLanguage();
 initSocialMenu();
 initNavigation();
 initGlassNavigation();
+initGlassPress();
 initLogoScroll();
 initSectionDots();
 initAccountDialogs();
