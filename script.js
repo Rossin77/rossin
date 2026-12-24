@@ -281,6 +281,46 @@ function initSlidingPill(nav) {
   nav.addEventListener('focusout', () => requestAnimationFrame(update));
 }
 
+function initPhoneMenu() {
+  const narrow = matchMedia('(max-width: 850px)');
+  const menu = document.getElementById('phoneMenu');
+  const trigger = document.getElementById('menuToggle');
+  const logo = document.getElementById('logoBtn');
+  const actions = document.querySelector('.header-actions');
+  const left = logo.parentElement;
+  const right = actions.parentElement;
+  const panel = menu.querySelector('.drawer-panel');
+  let exit;
+  function close(immediate = false) {
+    exit?.cancel();
+    if (!menu.open) return;
+    if (immediate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      menu.close();
+      return;
+    }
+    exit = panel.animate([{ transform: 'translateX(100%)' }],
+      { duration: 210, easing: 'ease-in', fill: 'forwards' });
+    exit.onfinish = () => { menu.close(); exit.cancel(); };
+  }
+  function layout() {
+    close(true);
+    (narrow.matches ? panel.querySelector('.drawer-brand') : left).prepend(logo);
+    (narrow.matches ? panel.querySelector('.drawer-links') : right).prepend(actions);
+  }
+  trigger.addEventListener('click', () => {
+    menu.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  menu.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  menu.addEventListener('click', event => {
+    if (event.target === menu || event.target.closest('.drawer-close')) close();
+    if (event.target.closest('#logoBtn, #userMenuBtn')) close(true);
+  }, true);
+  narrow.addEventListener('change', layout);
+  layout();
+}
+
 function initAccountDialogs() {
   const profile = document.getElementById('userMenuBtn');
   const login = document.getElementById('loginModal');
@@ -297,7 +337,7 @@ function initAccountDialogs() {
     login.classList.toggle('active', dialog === login);
     register.classList.toggle('active', dialog === register);
     if (dialog) dialog.querySelector('input').focus();
-    else profile.focus();
+    else (profile.offsetWidth ? profile : document.getElementById('menuToggle')).focus();
   }
 
   profile.addEventListener('click', () => showDialog(login));
@@ -348,4 +388,5 @@ initGlassNavigation();
 initLogoScroll();
 initSectionDots();
 initAccountDialogs();
-initFirebase();
+initPhoneMenu();
+document.addEventListener('DOMContentLoaded', initFirebase);

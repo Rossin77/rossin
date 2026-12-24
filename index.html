@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;family=Oswald:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=mobile-1">
+  <link rel="preload" href="fortnitebattlefest.ttf" as="font" type="font/ttf" crossorigin media="(max-width: 850px)">
+  <link rel="stylesheet" href="styles.css?v=mobile-2">
 </head>
 <body>
   <div class="animated-bg"></div>
@@ -25,7 +26,10 @@
 
   <div class="console-zone" aria-hidden="true">
     <div class="console-gradient-wash"></div>
-    <img src="Pixelated Running Figure Silhouette.png" alt="" class="console-fixed">
+    <picture>
+      <source media="(max-width: 850px)" srcset="img/runner-mobile.png">
+      <img src="Pixelated Running Figure Silhouette.png" alt="" class="console-fixed">
+    </picture>
   </div>
 
   <div class="nav-dots" role="group" aria-label="Разделы страницы">
@@ -111,7 +115,10 @@
                                        .22 .72 .1 0 -.04"/>
               </filter>
             </svg>
-            <img src="img/rossin-white.png" alt="ROSSIN" style="filter: url(#whiteChalk) drop-shadow(0 1px 2px #31234466)">
+            <picture>
+              <source media="(max-width: 850px)" srcset="img/mark-mobile.png">
+              <img src="img/rossin-white.png" alt="ROSSIN" style="filter: url(#whiteChalk) drop-shadow(0 1px 2px #31234466)">
+            </picture>
           </button>
           <div class="theme-toggle-wrap mobile-theme-wrap">
             <button id="themeToggleMobile" class="theme-toggle-btn" type="button" aria-label="Переключить тему">
@@ -156,11 +163,21 @@
             </button>
           </div>
         </div>
+        <button type="button" id="menuToggle" aria-controls="phoneMenu" aria-expanded="false" aria-label="Меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M8 12h13M3 17h18"/></svg>
+        </button>
       </div>
       <button type="button" class="social-edge-handle" aria-expanded="false" aria-controls="socialDropdown" id="socialTrigger" title="Соцсети" aria-label="Открыть меню соцсетей">
         <span class="social-edge-pill"></span>
       </button>
     </header>
+    <dialog id="phoneMenu" aria-label="Меню">
+      <div class="drawer-panel">
+        <button type="button" class="drawer-close" aria-label="Закрыть">×</button>
+        <div class="drawer-brand"><span>ROSSIN</span></div>
+        <div class="drawer-links"></div>
+      </div>
+    </dialog>
 
     <div class="social-dropdown" id="socialDropdown" inert>
       <div class="social-dropdown-inner glass-container">
@@ -215,8 +232,8 @@
     <div class="container">2026 Rossin.<br>Сертифицировано Академией Гиков</div>
   </footer>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-  <script src="script.js?v=mobile-1"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="script.js?v=mobile-2"></script>
 </body>
 </html>
