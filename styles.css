@@ -600,22 +600,24 @@ body.dark-theme .hero-title .text-gradient {
 body {
   --pearl: #fff9fd;
   --reflex: #dc8cb5;
-  --bloom: #b276be55;
-  --depth: #67355524;
-  --halo: #b276be36;
+  --bloom: #b276be24;
+  --depth: #67355516;
+  --halo: #b276be1f;
+  --reflection: #fff9;
+  --tint: #deb9de38;
 }
 body.dark-theme:not(.twilight) {
   --pearl: #e3eaffad;
   --reflex: #82aaff;
-  --bloom: #9864ff75;
-  --depth: #17103866;
-  --halo: #805aff65;
+  --bloom: #9864ff30;
+  --depth: #17103838;
+  --halo: #805aff25;
+  --reflection: #e6ecff25;
+  --tint: #839cff21;
 }
 body.dark-theme:not(.twilight) :is(#headerStack, .modal, .nav-dots) {
   --glass-highlight: #e2e8ff70;
-  --glass-border: #b7c1ff52;
-  --prism: radial-gradient(ellipse 52% 42% at 18% 113%, #ac7affad, transparent 96%);
-  --aura: -5px 5px 14px -7px #9a5fff99, 5px 5px 14px -7px #497dffae;
+  --glass-border: #dae3ff29;
 }
 body.dark-theme:not(.twilight) .nav-dots .nav-dot.active {
   background-image: var(--polish), linear-gradient(135deg, #916cf099, #628aff8c);
@@ -624,15 +626,13 @@ body.dark-theme:not(.twilight) .nav-dots .nav-dot.active {
 body.dark-theme:not(.twilight) .nav-dots.mouse-hover .nav-dot:hover {
   background-image: var(--polish), linear-gradient(135deg, #a788ffc4, #669fffd1);
 }
-/* Верхний блик, отражение у нижней кромки и рассеянный свет под ней. */
+/* Рассеянное отражение за текстом и две тонкие освещённые дуги. */
 :is(#headerStack, .modal, .nav-dots) {
-  --polish: var(--prism, linear-gradient(transparent, transparent)),
-            radial-gradient(ellipse 75% 55% at 27% -12%, var(--pearl), transparent 86%),
-            radial-gradient(ellipse 48% 32% at 74% 112%, var(--reflex), transparent),
-            linear-gradient(180deg, #fff2, transparent 39%, #39132c08 60%, var(--bloom) 115%);
-  --bevel: inset 0 1px 2px var(--glass-highlight), inset 0 5px 8px #fff1,
-           inset 0 -1px 2px var(--pearl), inset 0 -5px 10px var(--bloom),
-           var(--aura, 0 7px 12px -7px var(--reflex)), 0 5px 12px var(--depth);
+  --polish: linear-gradient(123deg, transparent 20%, var(--tint) 39%, var(--reflection) 52%, transparent 76%),
+            radial-gradient(ellipse 65% 100% at 12% 0%, #fff1, transparent),
+            radial-gradient(ellipse 48% 90% at 92% 105%, var(--tint), transparent);
+  --bevel: inset 1px 1px 1px -1px var(--pearl), inset -1px -1px 1px -1px var(--pearl),
+           inset 0 -4px 12px -8px var(--bloom), 0 4px 12px -4px var(--depth);
 }
 .header-stack {
   position: fixed;
@@ -644,18 +644,16 @@ body.dark-theme:not(.twilight) .nav-dots.mouse-hover .nav-dot:hover {
 
 #headerStack {
   --control-height: 52px;
-  --lens: radial-gradient(ellipse 66% 45% at 45% 0%, #fffc, transparent),
-          linear-gradient(115deg, #ffffffa6, #ffe2ee80 52%, #eadbff88);
-  --lens-shadow: inset 0 1px 1px #fffd, inset 0 -2px 6px #b4759b1c, 0 2px 5px #66325114;
+  --lens: linear-gradient(115deg, #ffffff85, #ffe2ee60 52%, #eadbff66);
+  --lens-shadow: inset 0 0 0 1px #fffa, 0 2px 6px #66325114;
   --rim: inset 0 1px 2px #fff9, inset 0 -2px 4px #9d6f9638,
          inset 0 0 0 1px var(--glass-border), 0 3px 8px #50244722;
   --shine: #fff9;
   --icon: #84476b;
 }
 .dark-theme:not(.twilight) #headerStack {
-  --lens: radial-gradient(ellipse 65% 48% at 42% 0%, #e0eaff42, transparent),
-          linear-gradient(115deg, #9163f044, #aca5ff1c 52%, #639bff47);
-  --lens-shadow: inset 0 1px 1px #e6ecff78, inset 0 -2px 5px #859aff42, 0 2px 7px #23105040;
+  --lens: linear-gradient(115deg, #9163f032, #aca5ff18 52%, #639bff33);
+  --lens-shadow: inset 0 0 0 1px #e6ecff45, 0 2px 7px #23105026;
   --shine: #edf5ffaa;
   --icon: #c9d4ff;
 }
@@ -664,9 +662,9 @@ body.dark-theme:not(.twilight) .nav-dots.mouse-hover .nav-dot:hover {
   height: var(--control-height);
   border: 1px solid var(--glass-border);
   border-radius: 999px;
-  background: var(--polish), linear-gradient(115deg, var(--glass), var(--glass-strong));
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  backdrop-filter: blur(20px) saturate(155%);
+  background: var(--polish), var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
   box-shadow: var(--bevel);
 }
 
@@ -682,20 +680,23 @@ body.dark-theme:not(.twilight) .nav-dots.mouse-hover .nav-dot:hover {
   background: var(--polish), var(--lens);
   box-shadow: var(--lens-shadow), inset 0 -2px 5px var(--bloom);
 }
-.glass-container::after {
+.glass-container::after, #menuToggle::after, .modal .btn-accent::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px;
+  padding: 1px;
   pointer-events: none;
   border-radius: inherit;
-  background: radial-gradient(54px 2px at var(--light-x, 50%) 0, var(--shine), transparent),
-              radial-gradient(76px 18px at var(--light-x, 50%) 0, var(--shine), transparent),
-              radial-gradient(62px 9px at calc(100% - var(--light-x, 50%)) 100%, var(--reflex), transparent);
-  opacity: 0;
+  background: radial-gradient(56px 10px at var(--light-x, 28%) 0, var(--pearl), transparent),
+              linear-gradient(155deg, var(--pearl) 6%, transparent 39% 60%, var(--pearl) 95%);
+  -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .8;
   transition: opacity .25s;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .glass-container:hover::after { opacity: .8; }
+  .glass-container:hover::after { opacity: 1; }
   .glass-btn > span {
     transition: transform .32s cubic-bezier(.2,.8,.25,1.4);
   }
@@ -881,7 +882,7 @@ header#siteHeader {
   display: grid;
   place-items: center;
   background: radial-gradient(circle, transparent 28%, #ffffff66 78%, #fff), var(--glow);
-  box-shadow: var(--rim), 0 0 12px var(--glow), 0 0 22px var(--edge);
+  box-shadow: var(--rim), 0 0 7px var(--glow), 0 0 13px -3px var(--edge);
   transition: transform var(--slide), box-shadow var(--slide), background-color var(--slide);
 }
 .dark-theme .theme-toggle-knob { transform: translateX(var(--travel)); }
@@ -961,7 +962,7 @@ body.twilight #headerStack {
   --lens-shadow: inset 0 1px 2px #fff, inset 0 -2px 4px #a476b338, 0 3px 8px #55326033;
 }
 body.twilight #headerStack .glass-container, body.twilight #menuToggle {
-  background: var(--polish), linear-gradient(115deg, #fce4d1f2, #edcee6f2 48%, #c3afddf2);
+  background: var(--polish), linear-gradient(115deg, #fce4d1c9, #edcee6c9 48%, #c3afddc9);
 }
 body.twilight #siteHeader .theme-toggle-btn {
   appearance: none;
@@ -1522,7 +1523,7 @@ body.dark-theme .btn:not(.btn-accent):hover {
   @media (hover: hover) and (pointer: fine) {
     :is(#headerStack .glass-container, #headerStack .drawer-links .glass-btn,
         #siteHeader .theme-toggle-btn, #menuToggle, .modal .btn-accent, .modal-close, .drawer-close):hover {
-      box-shadow: var(--bevel), 0 4px 18px var(--halo), inset 0 -2px 6px var(--bloom);
+      box-shadow: var(--bevel), 0 3px 14px var(--halo), inset 0 0 10px var(--tint);
     }
   }
   :is(#headerStack .glass-container, #headerStack .drawer-links .glass-btn,
